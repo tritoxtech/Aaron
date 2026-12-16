@@ -1097,7 +1097,6 @@ function checkPureBristol(t,errors,warnings,vehicles){
   // Only flag manually added discounts (not defaults: EFT, Safe Driver, Preferred Driver)
   const forbidden=[
     {name:'Signal by Farmers',rx:/Signal\s+by\s+Farmers/i},
-    {name:'Homeowner',rx:/\bHomeowner\b/i},
     {name:'Auto\/Farmers Home',rx:/Auto\/Farmers\s+Home/i},
     {name:'Auto\/Home or Condo',rx:/Auto\/Home\s+or\s+Condo/i},
   ];
@@ -1297,7 +1296,7 @@ function buildDetails(r){
   // Discount label
   const discLabel=r.quoteType==='Farmers'?'Home (inc Condo) required':
     r.quoteType==='Farmer-Bristol'?'Auto/Farmers Home required':
-    'Paperless only (defaults allowed)';
+    'Paperless required (Homeowner allowed)';
   const discOk=r.quoteType==='Farmers'?!r.errors.some(e=>/Home\s*\(inc Condo\)|Auto\/Home or Condo/i.test(e)):
     r.quoteType==='Farmer-Bristol'?!r.errors.some(e=>/Auto\/Farmers Home/i.test(e)):
     !r.errors.some(e=>/Paperless|should NOT/i.test(e));
